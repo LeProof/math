@@ -1,0 +1,14 @@
+name = "eulerianMajority"
+version = "1.0.0"
+defaultTargets = ["EulerianMajority"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "EulerianMajority"
+roots = [
+  "Splitting", "Trails", "Iteration", "Shape", "Center", "Graph", "Counting",
+  "Reduction", "TrailResidues", "Joining", "Incidence", "Periodic", "Majority",
+  "Euler", "Exceptions", "Root", "Verify", "Routes", "Statement", "EulerianMajority"
+]

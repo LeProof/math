@@ -1,0 +1,457 @@
+\documentclass[11pt,letterpaper]{article}
+% Keep pdfLaTeX output stable across rebuilds of this edition.
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[sc]{mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,tikz,fancyhdr}
+\usepackage[margin=1.08in,top=1.05in,bottom=1.03in,headheight=15pt]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{152B42}
+\definecolor{accent}{HTML}{00685F}
+\definecolor{muted}{HTML}{465A6C}
+\definecolor{rulecolor}{HTML}{ADBFCA}
+\definecolor{warm}{HTML}{A34321}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Strong majority edge colorings of Eulerian graphs},pdfauthor={LeProof}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}LeProof \quad / \quad 001}
+\fancyhead[R]{\small\sffamily\color{muted}Strong majority edge colorings of Eulerian graphs}
+\fancyfoot[C]{\small\sffamily\color{muted}\thepage}
+\renewcommand{\headrule}{\color{rulecolor}\hrule width\headwidth height 0.5pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrule}{}}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\heading}[1]{\par\medskip\noindent{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\sect}[1]{\section{\textcolor{ink}{#1}}}
+\newcommand{\route}[4]{#1 & $#2,#3$ & \texttt{#4}\\}
+\newcommand{\palette}[5]{\texttt{#1} & \texttt{#2} & \texttt{#3} & \texttt{#4} & \texttt{#5}\\}
+\newcommand{\N}{N_E}
+\newcommand{\Z}{\mathbb{Z}/3\mathbb{Z}}
+\begin{document}
+\thispagestyle{first}
+\noindent{\sffamily\small\bfseries\color{accent}LEPROOF\quad / \quad 001 \hfill GRAPH THEORY}
+\par\smallskip\noindent{\color{rulecolor}\rule{\linewidth}{.6pt}}
+\par\bigskip
+\noindent{\LARGE\bfseries\color{ink}Strong majority edge colorings\\[3pt] of Eulerian graphs\par}
+\medskip
+\noindent{\sffamily LeProof \hfill 22 December 2026}
+\bigskip
+\begin{abstract}
+\noindent
+We prove that the edges of every finite simple Eulerian graph can be colored
+with three colors so that no color occupies more than half of the open
+neighborhood of any edge. This answers Conjecture~5 of Antoniuk, Prorok
+and Salia for simple graphs. The three color classes can simultaneously
+be made as equal in size as possible. The main step replaces one Euler tour
+by four trails on which the starting colors and directions can be chosen
+separately. A Lean formalization accompanies the proof.
+\end{abstract}
+
+\sect{The problem}
+For an edge $e=uv$, let $\N(e)$ be the set of \emph{other} edges incident
+with $u$ or $v$. A coloring $c$ of the edges is \emph{strong majority} if
+\[
+  2\,|\{f\in\N(e): c(f)=i\}| \le |\N(e)|=d(u)+d(v)-2
+  \quad \text{for every edge $e$ and color $i$.}
+\]
+Adjacent edges may have the same color. The restriction applies to each
+color, including colors different from $c(e)$.
+
+Kalinowski, Kamyczura, Pilśniak and Woźniak~\cite[Prop.~21]{KKPW}
+proved that four colors suffice when all degrees are even. They obtained
+three for connected graphs whose edge count is a multiple of three.
+Antoniuk, Prorok and Salia~\cite[Conj.~5]{APS} asked whether three always
+suffice for Eulerian graphs. Pękała and Przybyło~\cite[Thm.~4]{PP}
+proved the three-color bound under a minimum degree assumption of five.
+Here the graph may have vertices of degree two or four.
+
+Call a vertex \emph{balanced} if each color occurs on at most half its
+incident edges. This is a separate condition, imposed at a vertex.
+\begin{theorem}\label{thm}
+Let $G$ be a finite connected simple undirected graph with all degrees even.
+Write $m=|E(G)|=3q+r$, $0\le r<3$. There is a strong majority coloring
+with colors $0,1,2$ such that
+\begin{enumerate}
+\setlength{\itemsep}{0pt}
+\item $r$ color classes have size $q+1$ and the others have size $q$,
+\item at most $r$ vertices are unbalanced, all of degree two and pairwise
+nonadjacent.
+\end{enumerate}
+If at most three vertices have degree two, we can keep every vertex balanced
+unless $m=7$ and exactly three vertices have degree two.
+\end{theorem}
+The triangle requires three colors. Its two edges neighboring any given edge
+must differ in color. The strong majority bound also holds componentwise
+if disconnected even graphs are allowed.
+
+The first idea is to follow an Euler circuit, cycling through the colors.
+If the last color does not fit the first, a degree-two vertex can sometimes
+absorb the discrepancy. What if there is no such vertex? We split the edges
+into four trails and restart the period on each one.
+
+\newpage
+\sect{Where the period can slip}\label{tour}
+
+At a vertex of even degree we can group the incident edges into pairs.
+An Euler circuit supplies such pairs by matching the entering and leaving
+edges at every visit. We will also use pairings that depend on the edge
+whose neighborhood we are testing.
+
+\begin{lemma}\label{pairs}
+Fix an edge $e=uv$. Pair the incident edges at $u$ and, separately, at $v$.
+Suppose every pair avoiding $e$ is bichromatic and the two edges paired
+with $e$ have different colors. Then the strong majority bound holds at $e$.
+\end{lemma}
+\begin{proof}
+Delete $e$ from its two pairs and pair the remaining two edges with each
+other. The stars intersect only in $e$, by simplicity. We have partitioned
+$\N(e)$ into bichromatic pairs.
+\end{proof}
+
+A graph with no edges is immediate. Otherwise take an Euler circuit
+and color its edges successively by adding $1$ in $\Z$ at every visit.
+When $r=0$ this closes up. Every pair is bichromatic and the two mates of
+an edge are two steps apart in color. Each color occurs $q$ times.
+
+\heading{Pausing at a vertex of degree two.}
+For $r>0$, mark $r$ visits at distinct degree-two vertices. At a mark we
+add $0$ instead of $1$. There are now $3q$ advances. When $r=1$ any one
+degree-two vertex will do. When $r=2$ and at least three degree-two vertices
+are available, take three in cyclic order. Their three positive gaps, measured
+in edges, sum to $m\equiv2\pmod 3$. Some gap $d$ is different from $1$
+modulo three. Its complement is also different from $1$ modulo three.
+Mark the ends of this gap.
+
+\begin{center}
+\begin{tikzpicture}[x=1.03cm,y=.76cm,font=\small]
+\foreach \j/\c/\key in {0/0/accent,1/0/accent,2/1/warm,3/1/warm,4/2/ink}{
+ \draw[line width=1.6pt,\key] (\j,0)--(\j+1,0);
+ \node[text=\key] at (\j+.5,.37) {$\c$};}
+\foreach \j in {0,2,4,5} \fill[ink] (\j,0) circle(2.2pt);
+\foreach \j in {1,3}{\fill[white] (\j,0) circle(3.4pt);
+ \draw[ink,line width=.95pt] (\j,0) circle(3.4pt);}
+\draw[muted] (1,-.24)--(1,-.43)--(3,-.43)--(3,-.24);
+\node[below,muted] at (2,-.43) {$d=2$};
+\node[anchor=west,text width=6.6cm,muted] at (5.5,-.12)
+{On $C_5$, read the two ends as one vertex. The hollow dots mark the pauses. The cyclic word $00112$ has class sizes $2,2,1$.};
+\end{tikzpicture}
+\end{center}
+
+Both gaps are at least two. Marked vertices have just one visit each, so
+they cannot be adjacent. Across the two visits bounding any edge the total
+increment is $1$ or $2$. Its two mates therefore differ. A monochromatic
+pair at either endpoint must contain the tested edge, since a marked vertex
+has degree two. Lemma~\ref{pairs} applies. Contract each doubled color to
+one symbol in the cyclic word. This leaves $3q$ periodic symbols. With two
+marks the doubled symbols are $d-1$ steps apart in this shorter word, so
+they have different colors. Restoring them gives the required class sizes.
+All unmarked vertices are balanced.
+
+\heading{Which cases remain?}
+Write $t$ for the number of degree-two vertices and $h$ for the number of
+vertices of degree at least four, called high vertices. Use the preceding
+construction for $r=0$ or $t>3$. Suppose $r\ne0$ and $t\le3$.
+If $h=0$ only a triangle is possible, and if $h=1$ the high vertex lacks
+enough neighbors. For $h=2$ both high vertices must see each other and all
+three other vertices. Here $m=7$, so one pause suffices. For $h=3$ the
+sum of the high degrees lies between $12$ and $6+2t\le12$, forcing
+$t=3$ and $m=9$. We are left with $h\ge4$, where we seek full balance.
+
+\newpage
+\sect{Reducing the graph while keeping three edges}\label{split}
+
+Our next goal is to partition $G$ into three edges at one vertex and five
+further trails. Write $b(S)$ for the size of a cut, counting multiplicity.
+By even degrees and connectivity every nontrivial cut of $G$ has even size
+at least two. We use
+\begin{equation}\label{sub}
+ b(P)+b(Q)\ge b(P\cap Q)+b(P\cup Q).
+\end{equation}
+The difference counts twice the edges between $P\setminus Q$ and $Q\setminus P$.
+A cut \emph{separates} a set if each side contains a member of the set.
+
+\begin{lemma}\label{center}
+Some set $T$ of at least four high vertices has no separating cut of size
+less than four, and contains a vertex $v$ with at most one neighbor outside $T$.
+\end{lemma}
+\begin{proof}
+If no two-edge cut separates the high vertices, take all of them for $T$.
+Then $b(T)\le2t<2h$, so averaging gives $v$.
+
+Otherwise choose an inclusion-minimal side $S$ of a two-edge cut separating
+high vertices, subject to $S$ containing at most one degree-two vertex.
+Such a side exists since $t\le3$. Let $T$ be the high vertices in $S$.
+If a two-edge cut separates $T$, take its side $Q$ omitting a fixed high
+vertex outside $S$. Both $S\cap Q$ and $S\cup Q$ are nonempty and proper.
+By~\eqref{sub} both have boundary two. But $S\cap Q$ is a smaller
+eligible side.
+
+Now $b(T)\le4$, allowing two exits from $S$ and two edges to the possible
+degree-two vertex in $S$. A lone high vertex in $S$ could have at most
+three neighbors. For $k=|T|\in\{2,3\}$, simplicity gives the impossible
+inequality $4k\le k(k-1)+4$. Thus $k\ge4$ and averaging again gives $v$.
+\end{proof}
+
+\heading{Splitting off two edges.}
+Call the vertices of $T$ terminals. Replace two distinct
+edges $zx,zy$ by $xy$, discarding a loop if $x=y$. Parallel edges remain
+distinct. We may split only free (unprotected) edges. We maintain even
+cuts and a lower bound of four on terminal-separating cuts.
+
+\begin{lemma}\label{partner}
+A free edge $zx$ has a free partner at $z$ preserving these bounds if
+\textup{(i)} at least five edges at $z$ are free or
+\textup{(ii)} $z$ is a nonterminal with all its edges free.
+\end{lemma}
+\begin{proof}
+A cut drops by two if $x,y$ lie opposite $z$ and is unchanged otherwise.
+Call a terminal-separating side of boundary four \emph{tight}.
+Thus $zy$ fails precisely when a tight side contains $x,y$ and omits $z$.
+
+Tight sides containing $x$ and omitting $z$ are closed under union.
+For two such sides $P,Q$, this follows from~\eqref{sub} if the intersection
+and union both separate the terminals. Otherwise the intersection contains
+no terminal or the union contains them all. In either event both set
+differences separate the terminals. This is impossible, since counting
+crossings gives
+\[
+  8=b(P\setminus Q)+b(Q\setminus P)
+    +2e(P\cap Q,V(G)\setminus(P\cup Q))\ge4+4+2,
+\]
+where $e(L,R)$ counts edges between $L$ and $R$ and $zx$ contributes
+to the last term.
+
+A candidate partner exists by even degree. If all fail, a finite union
+gives a tight side containing every free neighbor of $z$. In (i) at least
+five edges cross it. In (ii) adding $z$ preserves separation and lowers the
+boundary below four. Both are impossible.
+\end{proof}
+
+\newpage
+\sect{From eight pieces to four trails}\label{routes}
+
+Apply Lemma~\ref{partner} first at the vertex $v$ of Lemma~\ref{center},
+with no protection, until its degree is four. This step creates no new edge
+at $v$. Its four remaining edges are original, and at least three go to
+distinct members of $T$. Protect three such edges. Now restrict the terminal
+set to $v$ and their three other endpoints. Every cut separating this smaller
+set still has size at least four.
+
+Split at any terminal of degree above four or any nonisolated nonterminal.
+The center $v$ never needs another split. The other terminals each have one
+protected edge and hence at least five free edges whenever chosen.
+Lemma~\ref{partner} applies at every step. Degrees never increase, and each
+terminal keeps degree at least four by its singleton cut. Each split reduces
+the edge count, so we finish with a four-regular multigraph on four terminals
+and possibly isolated vertices.
+
+\begin{center}
+\begin{minipage}{.42\linewidth}
+\centering
+\begin{tikzpicture}[scale=.88,every node/.style={font=\small},
+ edge/.style={line width=.9pt,color=ink},
+ kept/.style={line width=1.65pt,color=accent},
+ dot/.style={circle,draw=ink,fill=white,inner sep=2.4pt,minimum size=18pt}]
+\coordinate (v) at (0,1.16);
+\coordinate (A) at (0,3.3);
+\coordinate (B) at (-2.28,0);
+\coordinate (C) at (2.28,0);
+\draw[edge] (A) -- node[left] {$Y$} (B);
+\draw[edge] (A) -- node[right] {$Z$} (C);
+\draw[edge] (B) -- node[above] {$D$} (C);
+\draw[edge] (B) to[bend right=23] node[below] {$F$} (C);
+\draw[edge] (v) to[bend right=26] node[pos=.34,right,inner sep=1.8pt] {$X$} (A);
+\draw[kept] (v) -- node[left] {$I$} (A);
+\draw[kept] (v) -- node[pos=.46,above,inner sep=2.4pt] {$J$} (B);
+\draw[kept] (v) -- node[pos=.46,above,inner sep=2.4pt] {$K$} (C);
+\foreach \p in {v,A,B,C} \node[dot] at (\p) {$\p$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.55\linewidth}
+\small
+Let $A$ be the other endpoint of the fourth edge at $v$, and let $B,C$
+be the remaining terminals. Removing the star of $v$ leaves degrees $2,3,3$ at
+$A,B,C$, so the multiplicities on $AB,AC,BC$ are $1,1,2$.
+
+\smallskip
+\noindent The three thick edges $I,J,K$ each represent a single original edge.
+The five thin edges $X,Y,Z,D,F$ will represent trails. Write
+$x,y,z,a,b$ for their respective lengths modulo three.
+\end{minipage}
+\end{center}
+
+\heading{Recovering the original edges.}
+Initially each edge represents itself. Each split concatenates two trails,
+reversing them as needed. Set aside any closed trail arising from a discarded
+loop. The surviving trails and the stored closed trails partition the original
+edges. Every terminal lies on a free trail. If a stored trail remains, some
+stored trail meets a free trail, since otherwise the vertices on the free
+trails would have no edge to the remaining vertices in the connected graph
+$G$. Rotate the closed trail to start at a meeting point and insert it
+there, even if that point is an endpoint. Repeat until all stored trails
+are absorbed. Only now take the five residues.
+
+\heading{Joining the pieces.}
+Each row below uses all eight pieces once. Each word is a trail, with its
+pieces oriented as required. In rows 1--7 every word runs from $U$ to $V$.
+In row 8 the four endpoint pairs in order are $UU,UV,VV,UV$.
+For example $JDZ$ in row 1 follows $v,B,C,A$.
+\begin{center}
+\begin{tabular}{@{}ccl@{}}
+\toprule
+Row & $U,V$ & Four trails \\
+\midrule
+\route{1}{v}{A}{I X JDZ KFY}
+\route{2}{v}{A}{I X JFZ KDY}
+\route{3}{v}{B}{J IY KD XZF}
+\route{4}{v}{C}{K IZ JF XYD}
+\route{5}{A}{B}{Y XJ IKD ZF}
+\route{6}{A}{C}{Z XK IJF YD}
+\route{7}{B}{C}{D F YIK JXZ}
+\route{8}{A}{B}{XI Y JKF ZD}
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\sect{Choosing the four periods}\label{colors}
+
+For every possible input, one of rows 1--7 gives a sorted list of lengths modulo
+three belonging to
+\[
+ \{0001,\quad 0022,\quad 0122,\quad 1112\},
+\]
+or row 8 gives $2222$. Here is a finite verification. Give $I,J,K$ weight
+one and $X,Y,Z,D,F$ weights $x,y,z,a,b$. For each of the $3^5$ assignments
+in $\{0,1,2\}^5$, skip the case $x+y+z+a+b\equiv0\pmod3$. In each row sum
+the weights in each word modulo three and sort the four sums. Count the
+row if it passes the stated test, using only $2222$ for row 8. The 81 inputs
+in each nonzero residue class all have a passing row (489 passing pairs of
+input and row in total). For instance $(1,2,2,0,0)$ works with row 8.
+The accompanying script checks these tables directly. The finite disjunction
+is also proved by reduction in Lean.
+
+Reorder the four open trails to match the appropriate row of the next table.
+Keep the order in row 8. A code $c{+}$ or $c{-}$ colors the successive edges
+of one trail by $c,c+s,c+2s,\ldots$ in $\Z$, with $s=1$ or $-1$.
+On a trail of length $n$, the start and finish colors, each paired with the
+next color inward, are
+\[
+ (c,c+s),\qquad (c+(n-1)s,c+(n-2)s).
+\]
+For $n=1$ the inward entries are formal and will not be needed. At each
+base $U,V$ the table lists the end colors in trail order, then the inward
+entries after the slash. For a closed trail list its start before its finish.
+The last column counts colors $0,1,2$ left over after deleting full triples
+on each trail.
+\begin{center}
+\begin{tabular}{@{}clccc@{}}
+\toprule
+Lengths & Codes & $U$ & $V$ & Extras \\
+\midrule
+\palette{0001}{0+ 2- 0+ 1+}{0201/1112}{2021/1110}{010}
+\palette{0022}{0+ 2- 0+ 1+}{0201/1112}{2012/1101}{121}
+\palette{1202}{1- 2+ 0+ 2+}{1202/0010}{1020/2212}{212}
+\palette{1211}{1- 2+ 0+ 2+}{1202/0010}{1002/2221}{212}
+\palette{2222}{0+ 2- 0- 2-}{0122/1011}{1021/2202}{233}
+\bottomrule
+\end{tabular}
+\end{center}
+The extra counts differ by at most one. Thus the global class sizes are as
+claimed. Pair consecutive edges at every internal visit, including returns
+to a base. They differ in color. At either base there remain four end
+incidences, with color multiplicities $2,1,1$. Pair the two copies of the
+repeated color with the two singletons in either order. All vertices are
+therefore balanced.
+
+Two facts make the edge test work. The repeated color at a base is absent
+from its inward list, and the two bases have different repeated colors.
+Consider an arbitrary edge.
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item At two internal incidences its mates lie two steps apart, so they differ.
+\item At one end incidence the opposite mate is the inward color. A singleton
+end color gets the repeated color as mate, which works. A repeated end color
+offers a choice of two different mates, at least one of which works.
+\item Two end incidences mean a one-edge trail. Its bases are distinct.
+Its color is repeated at most at one base. Either its mates are the two
+different repeats, or one mate can be chosen to differ from the other.
+\end{itemize}
+Only the pairing used to test the edge varies. The coloring is fixed.
+Lemma~\ref{pairs} now completes the proof of Theorem~\ref{thm}.\hfill$\square$
+
+\newpage
+\sect{Sharpness and verification}
+
+\heading{An example with no place to pause.}
+In $K_5$ label the vertices $v,A,B,C,w$. Take $I,J,K$ as drawn in
+Section~\ref{routes}, and take $X=vwA$, $Y=AB$, $Z=AC$, $D=BC$ and $F=BwC$,
+writing trails by vertex sequence. Row 5, reordered as $XJ,IKD,ZF,Y$,
+gives $AwvB,AvCB,ACwB,AB$. The four lengths are $3,3,3,1$.
+The first palette gives $012,210,012,1$, respectively. All vertices are
+balanced and the color classes have sizes $3,4,3$.
+
+\heading{How many vertices can fail balance?}
+On a cycle the edge condition forces colors two steps apart to differ.
+Full vertex balance also forces consecutive colors to differ. With three
+colors this determines the third color from each consecutive pair and forces
+period three. Consequently $C_4$ and $C_5$ both need an unbalanced vertex.
+
+In fact $C_5$ needs two. A single unbalanced vertex would give a cyclic word
+$a,a,b,c,d$ with all other consecutive pairs unequal. The colors $a,b,c$
+are then distinct, since the second-neighbor test gives $a\ne c$.
+But $d$ must differ from $b$ by that same test and from $c$ by balance,
+forcing $d=a$. This gives a second unbalanced vertex. Thus both nonzero
+values of the bound $r$ are attained.
+
+\heading{The seven-edge exception.}
+The graph formed by adding the edge between the two hubs of $K_{2,3}$
+has no fully balanced strong majority three-coloring. Suppose otherwise.
+The three paths of length two have differently colored edges on each path.
+A color repeated at one hub cannot occur at the far end of any such path.
+Indeed the near edge would then see that color three times among its four
+neighbors. Two repeated colors at one hub would force all three far edges
+to have the remaining color, contradicting balance. Both hubs must
+therefore have multiplicities $2,1,1$. The repeated color at either hub
+must occur at the opposite hub, and can do so only on the hub edge.
+Both repeated colors would then equal the color of that edge, which occurs
+only once at the opposite hub, a contradiction.
+
+\heading{What Lean checks.}
+\texttt{Statement.lean} states the question using only the standard library.
+It removes the edge from each star. The theorem
+\texttt{EulerianMajority.conjecture5} follows from
+\texttt{Splitting.adjacency\_equity} in \texttt{Verify.lean}, which proves
+all of Theorem~\ref{thm}. The main Lean proof regroups the eight pieces via
+a triangle of trails. \texttt{Routes.lean} gives the direct alternative of
+Sections~\ref{routes}--\ref{colors}. Both use the same periodic color test.
+The sharpness arguments above are on paper.
+
+\heading{Provenance.}
+ProofGraph researchers using GPT-6.3 Astra developed the argument and
+Lean proof on 21 December 2026 with access to the literature. The exposition
+and stand-alone statement were prepared afterwards. This manuscript has
+not undergone peer review.
+
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\small
+\bibitem{APS} S. Antoniuk, M. Prorok and N. Salia.
+\emph{Strong Majority Edge-Coloring}. 2026.
+\href{https://arxiv.org/abs/2607.00212}{arXiv:2607.00212}.
+\bibitem{KKPW} R. Kalinowski, M. Kamyczura, M. Pilśniak and M. Woźniak.
+\emph{Strong majority colorings of graphs}. 2026.
+\href{https://arxiv.org/abs/2605.23828}{arXiv:2605.23828}.
+\bibitem{PP} P. Pękała and J. Przybyło.
+\emph{On Strong Majority Edge Colourings with Few Colours}. 2026.
+\href{https://arxiv.org/abs/2608.04122}{arXiv:2608.04122}.
+\end{thebibliography}
+\end{document}

@@ -14,10 +14,20 @@ The proof starts by cycling through the colors on an Euler tour. The difficulty 
 
 [Result and citation](preprints/eulerian-majority/) · [How the proof developed](preprints/eulerian-majority/discovery.md) · [Lean statement](lean/eulerian-majority/Statement.lean) · [Verify the proof](lean/eulerian-majority/) · [LaTeX](preprints/eulerian-majority/paper.tex)
 
+## 002 · Twelve induced matchings at bipartite Ore-degree seven
+
+**Graph theory** · 24 December 2026 · [Read the proposed proof (17 pages)](preprints/ore-7/paper.pdf)
+
+Can we split the edges of a bipartite graph into twelve induced matchings whenever the degrees at the ends of each edge add up to at most seven? The complete bipartite graph with sides of size three and four needs all twelve.
+
+The proposed proof separates a collection of stars from paths and cycles. Two neighboring edges on a path can end up competing for the same last color. A matching argument coordinates which stars may change when several paths need help at once.
+
+[Result and citation](preprints/ore-7/) · [A six-edge obstruction and its repair](preprints/ore-7/discovery.md) · [Local tests](preprints/ore-7/checks/) · [LaTeX](preprints/ore-7/paper.tex)
+
 ## Reading the collection
 
 Each numbered entry links to its manuscript in `preprints/`. When a formalization is available, the matching directory in `lean/` identifies the precise theorem and the toolchain used to check it. You can check the proofs locally without ProofGraph, a model account, or the original research machines.
 
-The Eulerian result is a preprint. Lean checks the stated theorem under its explicit hypotheses. The correspondence with the published question, the exposition, and the literature record are open to review. We welcome corrections and references to related work. Please include the entry number and the relevant page or declaration when reporting an issue.
+Both entries are preprints. Lean checks the Eulerian theorem under its explicit hypotheses. Entry 002 has finite local tests and a written argument awaiting independent review. The correspondence with the published question, the exposition, and the literature record are open to review. We welcome corrections and references to related work. Please include the entry number and the relevant page or declaration when reporting an issue.
 
 [Adding a result or recording a correction](CONTRIBUTING.md)

@@ -1,0 +1,477 @@
+\documentclass[11pt,letterpaper]{article}
+% Keep pdfLaTeX output stable across rebuilds of this edition.
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[sc]{mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,tikz,fancyhdr}
+\usepackage[margin=1.08in,top=1.05in,bottom=1.03in,headheight=15pt]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{152B42}
+\definecolor{accent}{HTML}{00685F}
+\definecolor{muted}{HTML}{465A6C}
+\definecolor{rulecolor}{HTML}{ADBFCA}
+\definecolor{warm}{HTML}{A34321}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Twelve induced matchings at bipartite Ore-degree seven},pdfauthor={LeProof}}
+\urlstyle{same}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}LeProof \quad / \quad 002}
+\fancyhead[R]{\small\sffamily\color{muted}Strong edge coloring at Ore-degree seven}
+\fancyfoot[C]{\small\sffamily\color{muted}\thepage}
+\renewcommand{\headrule}{\color{rulecolor}\hrule width\headwidth height 0.5pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrule}{}}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\heading}[1]{\par\medskip\noindent{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\sect}[1]{\section{\textcolor{ink}{#1}}}
+\widowpenalty=10000
+\clubpenalty=10000
+\begin{document}
+\thispagestyle{first}
+\noindent{\sffamily\small\bfseries\color{accent}LEPROOF\quad / \quad 002 \hfill GRAPH THEORY}
+\par\smallskip\noindent{\color{rulecolor}\rule{\linewidth}{.6pt}}
+\par\bigskip
+\noindent{\LARGE\bfseries\color{ink}Twelve induced matchings at\\[3pt] bipartite Ore-degree seven\par}
+\medskip
+\noindent{\sffamily LeProof \hfill 24 December 2026}
+\bigskip
+\begin{abstract}
+\noindent
+We give a proposed proof of the sharp twelve-color bound for strong edge
+colorings of bipartite graphs of Ore-degree at most seven. The main
+difficulty is that vertices of degree four may occur on both sides.
+We reduce the problem to coloring stars around an independent set of
+vertices and completing a collection of paths and even cycles. A matching
+argument coordinates choices on different paths that visit the same star.
+\end{abstract}
+
+\begin{theorem}
+Let $G$ be a finite simple undirected bipartite graph with
+$d(u)+d(v)\le 7$ for every edge $uv$. Then $E(G)$ can be partitioned
+into at most twelve induced matchings. Equality is attained by $K_{3,4}$.
+\end{theorem}
+
+The maximum of the degree sums on edges is the \emph{Ore-degree} $\theta$.
+Adnan and Wang~\cite{AW} conjecture that $\lfloor\theta^2/4\rfloor$
+colors suffice in every bipartite graph. The theorem addresses the
+case $\theta=7$. For $\theta\le 6$, a bound of nine is known~\cite{NN}.
+Huang, Yu and Zhou~\cite{HYZ} give twelve when the two sides have
+degree bounds three and four respectively. The example below shows
+why those fixed bounds leave a case to consider.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.75cm,edge/.style={draw=muted,line width=.85pt},
+  a/.style={circle,fill=accent,inner sep=3pt},
+  b/.style={circle,fill=warm,inner sep=3pt}]
+\draw[edge] (0,0)--(4.5,0);
+\foreach \h in {-1,0,1}{
+  \draw[edge] (0,0)--(-1.2,\h) node[b]{};
+  \draw[edge] (4.5,0)--(5.7,\h) node[a]{};
+}
+\draw[edge] (1.5,0)--(1.5,-1) node[a]{};
+\node[a,label=above:$4$] at (0,0) {};
+\node[b,label=above:$3$] at (1.5,0) {};
+\node[a,label=above:$2$] at (3,0) {};
+\node[b,label=above:$4$] at (4.5,0) {};
+\end{tikzpicture}
+
+{\small\color{muted}The two fours lie on opposite shores. The largest adjacent degree sum is seven.}
+\end{center}
+\noindent
+Sections 1--3 reduce the graph and specify what the long paths need
+from their stars. Sections 4--7 arrange the labels, including the
+choices that must be made jointly. Sections 8--9 put the colors in
+place and settle the short paths.
+
+\medskip\noindent{\small\color{muted}\textbf{Status.} Research preprint for review.
+The argument was developed with ProofGraph. It has no formal verification
+or independent peer review. The accompanying finite tests illustrate local
+steps. The proof below does not rely on their output.}
+\clearpage
+\sect{Reduction to the problem with specified high vertices}
+
+Call two edges conflicting if they meet or if an endpoint of one is adjacent to an endpoint of the other. A strong coloring separates all conflicting pairs, so its color classes are exactly the parts we need. In a finite simple bipartite graph assume every edge has endpoint degree sum at most seven. We reduce the twelve-color assertion by induction on the number of vertices. Deleting vertices preserves conflicts among surviving edges because both endpoints of any joining edge survive. The empty graph is immediate. Remove isolated vertices. For a leaf with neighbor of degree $d$, its edge conflicts with at most $(d-1)(7-d)\le9$ other edges by counting all edges at the other neighbors of that neighbor. Thus we may assume minimum degree two, hence maximum degree at most five.
+
+Suppose $v$ has degree five. Its neighbors all have degree two. Delete $v$ and its neighbors and strongly color what remains. Group the five edges going out from the neighbors by their remaining ends $y$. These ends lie on the same shore as $v$. Distinct groups do not conflict, by bipartiteness and degree two. For a group of size $m$ at $y$ of original degree $d$, the old coloring leaves a common list of size at least $12-(d-m)(7-d)$ by counting at all the remaining neighbors of $y$. For $m=1,2,3,4,5$ this gives at least $3,6,8,10,12$ colors respectively. With one group, use five colors there and five other colors on the edges at $v$. Otherwise these bounds sum to more than twelve for each partition of five, so give one edge in each of two groups a common color and finish each group injectively. At most four colors have been used.
+
+Each edge at $v$ must avoid those colors and the $d-m$ old colors incident at its corresponding $y$. Lists have size at least four, so distinct representatives exist unless all five lists are the same four-set. Then every $d-m=4$, all five ends are distinct of degree five and have the same four old colors disjoint from the four new ones. Each outer list contains at least four of the eight colors outside the common old set, since the four remaining neighbors of each $y$ have degree two. As $5\cdot4>2\cdot8$, one color can serve three outer edges. Rechoose the five outer colors using at most three distinct colors. All central lists now have size at least five.
+
+When the maximum degree is at most four, the fours are independent. Extend them greedily to a maximal independent set of highs. The remaining vertices, called lows, have degree at most three and each has a high neighbor. Thus the low graph has maximum degree two. We need only solve this case with arbitrary high degrees at most four and arbitrary paths, isolates and even cycles of lows. It will suffice to pad individual low degrees, as explained next.
+
+\sect{The color table and the conditions at a low path}
+
+Attach enough private new highs to each low to bring its degree to three. Give each high enough private dummy leaves to bring its degree to four. Call every high-to-low edge an \emph{incidence}, also including dummy edges in the incidence calculation. The two pieces A and B are determined by the shore of the high. Give each low the side of its high neighbors, so adjacent lows have opposite sides. Each low gives a row in one piece. An isolate among lows gives a row of size three (an interior row), a path endpoint a row of size two, and an internal position, including any on a cycle, a row of size one whose incidence is a \emph{spoke}. Dummy rows are separate from spokes.
+
+At each high distribute labels $0,1,2,3$ bijectively on its incidences. Each label has a palette of three colors, displayed as a string. The four colors at a high are its \emph{star}. Write $S[j]$ for the color in position $j$ of a star $S$, also using $S$ for its set of colors. The last column gives one distinguished \textbf{ordinary} color for each label in order.
+
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}\toprule
+piece & 0 & 1 & 2 & 3 & ordinary \\
+\midrule
+A & $pbc$ & $aqe$ & $dst$ & $guv$ & $cesv$ \\
+B & $pad$ & $bqg$ & $csu$ & $etv$ & $dgut$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+There are twelve colors. Within either piece the palettes partition them. Number lows along a path from $0$ to $n$ with low edge $i$ ending at $i$, using cyclic indices on a cycle. At an internal position $i$, denote its high's star by $S_i$ and its spoke color by $t_i$. The full conflict test is as follows.
+
+\begin{itemize}
+\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\item Within each piece separate all conflicting incidences. Across the pieces, incidence sets at adjacent lows must be disjoint.
+\item A low edge avoids every star at a high adjacent to either end, and the actual incidences at lows one position further out on both sides. In particular, for four internal positions the exclusions at edge $i$ are $S_{i-1},S_i,t_{i-2},t_{i+1}$.
+\item Low edges differ at distances one and two in edge order, cyclically where appropriate.
+\end{itemize}
+
+Indeed the joining edge for two incidences is either another incidence in their piece or an edge between their lows. For two low edges it must be a low edge. For an incidence and a low edge it either reaches the high or reaches the low of the incidence. This classification also covers repeated visits to a high.
+
+A one-edge low path is a \textbf{link}. Give both ends type 0. On each two-edge path choose either end as type 0 and the other as type 1. All remaining path ends are type 1. The edge at an end, called its arm, is to have color $p$ for type 0, and $a$ on A or $b$ on B for type 1. At length four call position 2 a \textbf{core} and at length five call positions 2 and 3 cores. On paths of length at least six and cycles some internal positions will be designated \textbf{centers} below. Call the other internal positions, excluding cores, ordinary positions.
+
+We will establish these conditions.
+
+\begin{enumerate}
+\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\item Both endpoint highs omit the arm color from their stars. Actual endpoint colors off links avoid the nearest spoke. They avoid $p$ as well except for a specified change at lengths four and five. At length two they also avoid the other arm.
+\item At an ordinary position the star has ordinary entry 0 and, if the spoke label is nonzero, ordinary entry 1 as well. At a center it has ordinary entry 1, and if entry 0 is nonordinary the spoke has label 1.
+\item Outside cores every spoke has its ordinary color with just the optional choices in labels 2 and 3 specified in \S~3. These choices depend only on labels, before endpoint lists are supplied. The long-component proof tolerates arbitrary remaining entries in each star within the palettes subject to 1 and 2. Core rules are given in \S\S~7--9.
+\end{enumerate}
+
+For clarity we first show why these conditions suffice on long components.
+
+\sect{Paths of at least six edges and cycles}
+
+\subsection{Spacing the color \texorpdfstring{$p$}{p}}
+
+On a path use $p$ on edges $2,n-1$ and at intermediate positions so that the successive differences sum to $D=n-3$. For $D$ congruent to $0,1,2,3$ modulo four, respectively, start with no gap, a five, two threes, or one three, and fill the remainder with fours. These choices work for every $D\ge3$. On an even cycle use cyclic gaps of four, preceded by two threes if the length is $2$ modulo four. A four-cycle has one $p$. Lows incident to these $p$ edges are ordinary positions. All other internal lows here are centers. In a gap of length $k$ starting at edge $j$ there are $k-2$ consecutive centers, starting at $i=j+1$.
+
+Spokes on these components avoid $p,a,b,q$. Opposite ordinary spoke sets are disjoint. Below we check the only changes to those sets. The designated $p$ edges are legal by ordinary entry 0 and the endpoint conditions. The arms are legal by the same conditions, since the ordinary 0 of the nearest internal star avoids the arm. Across a $p$ only the two immediately neighboring edges need comparison. The last center of one gap and the first of the next are three positions apart, as are a path end and its nearest center. Thus their side colors ($a$ on A and $b$ on B) differ. We use this fact when joining words.
+
+The following descriptions take the first center on B. If it is on A, exchange $a,b$ and $c,d$ and $e,g$, and interchange the roles of the sides. The arguments involving $s,t,u,v$ use that each of palettes 2 and 3 on one side meets each of 2 and 3 on the other in precisely one of these four colors. In the ordinary table, the two spokes of labels 2 and 3 lie in different opposite palettes, on \textbf{either} side.
+
+\textbf{Four.} Between the copies of $p$ use $b,q,a$. The first edge has stars with ordinary A entry 0 and ordinary B entry 1. The last has ordinary A entry 1 and B entry 0. The middle has two ordinary entries 1. These entries exclude the indicated colors from their stars and the outside spokes do not interfere.
+
+\subsection{One initial gap of three or five}
+
+Such a gap starts at edge 2, hence $i=3$. The left end is A in the indicated orientation. Set
+\[W=\{q,e,g,s,t,u,v\}.\]
+
+\textbf{Three.} Both edges 3 and 4 admit $b$ by the same boundary test as for four. Use $b$ on one and a member of $W$ on the other. For the latter, the two exclusions are
+\[S_2,S_3,t_1,t_4\qquad\text{and}\qquad S_3,S_4,t_2,t_5.\]
+If both cover $W$, then $S_2,S_4$ must contain $q$, forcing $t_2=t_4=c$. Each cover has exactly seven available entries, the six positive entries of its stars and the outer spoke. They must be distinct and in $W$. Hence the outer spokes $t_1,t_5$ have labels 2 or 3, since $g$ already occurs at $S_3$. Remove the three positive entries of $S_3$ from both covers. The same four-set is represented twice by one entry per positive A palette plus one outer spoke. Counting by A palette forces both outer spokes to lie in the same A palette.
+
+Prevent this before coloring the stars. When the labels at 1 and 5 are both in $\{2,3\}$ and position 2 has label 0, prescribe $t_1$ from its own palette in the A palette among 2 and 3 \textbf{different} from that of the ordinary $t_5$. Such a color exists by the intersections above. For instance, if both labels are 2, the ordinary $t_5=u$ is in A palette 3, so use $t_1=s$ in A palette 2. It misses $t_2=c$. It will be omitted at the adjacent endpoint. In all other cases leave the ordinary spokes. This prevents the double cover. Across either $p$, the neighboring arm or four-gap boundary has color $a$, different from $b$ and all of $W$.
+
+\textbf{Five.} Use $b$ on 3 and 6 by ordinary zeros at the outside and ordinary ones at the inside. Both 4 and 5 admit $q$. Seek any color outside $p,b,q$ on one of them, using $q$ on the other. If neither admits such a color, both exclude $a$, forcing $S_3[0]=S_5[0]=a$ since $S_4[1]=e$. Hence $t_3=t_5=g$. Edge 4 must cover all nine colors outside $p,b,q$ by $S_3,S_4,t_2$, since $t_5$ repeats $g$. Similarly edge 5 must cover them by $S_5,S_4,t_6$. Both covers are exact. The common $S_4$ has zero $c$ and one $e$, so $t_2,t_6$ both have labels 2 or 3. Removing $S_4$ leaves two descriptions of the same five-set by one entry per B palette and one extra. Thus $t_2,t_6$ lie in the same B palette.
+
+When the labels at 2 and 6 are both in $\{2,3\}$ and position 3 has label 1, prescribe $t_2$ in its own palette intersected with the B palette among 2 and 3 different from that of ordinary $t_6$. It misses $t_3=g$. If the ordinary $t_1$ coincides with the new $t_2$, use the other member of $\{s,t,u,v\}$ in the palette of $t_1$. This is possible since a coincidence requires label 2 or 3. The endpoint omits the resulting $t_1$. Otherwise keep ordinary entries on the spokes. This again prevents the double cover. The extra color on 4 or 5 is at least three edges from each edge beyond the bounding copies of $p$.
+
+All changes so far are at 1 or 2, never on a center or a core. Sections 7--8 explain why a prescribed color at one such position is harmless to other uses of its high.
+
+\subsection{Two consecutive gaps of three}
+
+Number their copies of $p$ as 2,5,8. A path with this prefix is odd in length, so orient from A before choosing the prefix. On a cycle choose the starting point to give the same sides. Positions 1 through 8 alternate B,A, with centers 3 and 6. Use ordinary spokes. On a six-cycle read indices modulo six. Otherwise edges 1 and 9 have colors $a,b$ respectively from arms or four-gaps.
+
+Both edges 3,4 admit $b$, and both 6,7 admit $a$. Seek one option (edge and color) per pair from $W=\{q,e,g,s,t,u,v\}$, using the common color on the remaining edge.
+
+If the first pair has no option, covering $q$ forces $S_2,S_4$ to contain $q$, so $t_2=t_4=c$. Edge 3 then has exactly seven potential contributions to $W$, the six positive entries at 2 and 3, and $t_1$. All belong to $W$. If $S_3$ omits $a$, edge 4 admits $a$ as $S_4$ contains $q$. Otherwise edge 3 admits $d$ since the zeros at 2 and 3 are $c,a$. Thus take $(b,a)$ or $(d,b)$ on 3,4 respectively. In particular the possible $a$ goes on 4, at distance three from edge 1. Edge 4's analogous exact count forces $t_5$ in $W$ different from $g$ (already at 3), so $S_5$ has ordinary 1. Hence edge 6 admits $q$ and we take $(q,a)$ on 6,7. If the second pair is empty, reverse the positions and exchange the sides, with the same count interchanging $a,b$ and $c,d$ and $e,g$. This uses only ordinary entries 0,1 and membership of the other spokes in $\{s,t,u,v\}$.
+
+Otherwise each option conflicts with at most one in the opposite pair, including on the cycle where the comparisons are 4 with 6 and 3 with 7. Thus failure requires unique options of the same color $y$ facing each other, say at 4 and 6. On the cycle we may reflect lows by $i\mapsto6-i$ to ensure this. The empty $W$ lists at 3 and 7 force $q$ at stars 2 and 7, hence $t_2=c,t_7=d$.
+
+If $y\ne q$, stars 4 and 5 use $q$, so $t_4=c,t_5=d$. Use $(b,a)$ or $(d,b)$ at 3,4 by the same exact count on edge 3, and $(y,a)$ on 6,7.
+
+Let $y=q$. Any available $a$ or $d$ at 4 works with $b$ at 3 and $(q,a)$ at 6,7. Likewise $b$ or $c$ at 6 works with $a$ at 7 and $(b,q)$ at 3,4. If neither works, put $w=t_4,x=t_5$. The failures imply two coverings.
+
+\begin{itemize}
+\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\item $S_3,S_4,c,x$ must cover $W-\{q\}$ and $a,d$.
+\item $S_5,S_6,d,w$ must cover $W-\{q\}$ and $b,c$.
+\end{itemize}
+
+These are exact covers by eight entries each after dropping both copies of $c$ in the first row and both copies of $d$ in the second. In particular $x\ne g$ and $w\ne e$, since $S_3$ contains $g$ and $S_6$ contains $e$. Now edge 3 must see $e$. It cannot occur at $S_2$ (which uses $q$), $t_1$ or $w$, so $S_3$ contains $e$. Likewise edge 7 forces $g$ in $S_6$. Exactness forces the label 1 entries at 4 and 5 to be $a,b$ respectively, so $w=c,x=d$. But then $S_3[0]\in\{p,a,d\}$ can supply no fresh entry to the first cover. This proves the assertion.
+
+The reflection on six lows preserves their sides and interchanges the two comparisons. On a longer component each replacement in this proof also respects $a$ on 1 and $b$ on 9. The only additional comparisons across the two outer copies of $p$ are 1 against 3 and 7 against 9. This completes the long components.
+
+\sect{Assigning labels within the two pieces}
+
+\subsection{Reservations}
+
+Fix the following reservations of labels separately at each high. A reserved label uses a designated spoke or an endpoint of a designated type. In the latter case it may move among endpoints of that type. Only genuine spokes count in these rules. Dummy leaves are never used for reservations. Take the first applicable rule.
+
+\begin{enumerate}
+\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\item If there is just one core and the only other spoke, if any, is a center, reserve 0 on the core and 1 on the center if present. Call the high \textbf{late}. We want to choose its zero color after finishing label 1.
+\item In every other case with cores reserve 3 on a core, preferring a five-edge core. Reserve 0 on another spoke, and with at least three spokes in all reserve 1 on a spoke too.
+\item With a sole spoke which is a center reserve 1 alone on it.
+\item Otherwise reserve 0 on a spoke if present and 1 on a second spoke if present.
+\end{enumerate}
+
+For each $i=0,1$ not reserved on a spoke, reserve $i$ on a type $i$ endpoint if any occurs here. Fill all remaining slots, called movable, bijectively with the remaining labels. These simultaneous reservations are possible since they use distinct incidences. Rule 2 always has at least two spokes. In particular \textbf{2 is never reserved, and a reservation of 3 requires 0 on a spoke}. We may assign actual spoke identities later subject to the rules, since a spoke has no other high in its row. Only the presence of a representative of its label at the high matters to the other rows.
+
+\subsection{Primary choices and conflict directions}
+
+Among assignments respecting the reservations in each piece maximize, in lexicographic order,
+
+\begin{enumerate}
+\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\item the number of interior rows with all three labels equal (\emph{triples}),
+\item the number with exactly two equal (these two form a \emph{pair}, the third incidence is \emph{lonely}),
+\item the number of endpoints with both labels equal (\emph{groups}).
+\end{enumerate}
+
+Remaining interior rows are \emph{dispersed} and remaining endpoints are \emph{split}. These finite maxima are used until the final transfers in \S~5. They allow the following exchange arguments.
+
+Fix a label $i$. Its unique incidence at a high $h$ is its representative there. Write $hx$ for an incidence with low $x$. Direct conflicts from $hx$ to the representatives at the other highs of $x$. Every same-label conflict in the piece occurs in at least one such direction. In particular there is no incoming conflict from a reserved representative to a movable one, since a reserved endpoint forces reservation of its type at the other high too. A group is entirely reserved or entirely movable. The representative facing a reserved split incidence in its label at the other high is on a spoke or a group. Indeed it is reserved, and if on another split, interchanging those endpoint slots of the same type would gain a group. We call that representative the blocker. Thus for each of labels 0 and 1, if we use a common two-set for its reserved colors, we can prescribe its reserved spokes, choose either order on each reserved group and give each reserved split the color different from its blocker.
+
+Here are the other incoming restrictions, always concerning \emph{different} rows.
+
+\begin{itemize}
+\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\item Triples only send conflicts within themselves. No pair can point to a movable nontriple representative. Exchanging at the latter high would complete the triple without losing one.
+\item A dispersed incidence cannot point to a lonely, dispersed, dummy, movable spoke or movable endpoint representative. The exchange forms a pair in the dispersed row without losing a pair or triple, or improves the triple count. In particular changing a lonely label does not damage its pair unless that pair becomes a triple.
+\end{itemize}
+
+For each label form a digraph $D_i$ on the lonely and movable split representatives, with the indicated directions between them. Its outdegree is at most one. For a lonely incidence $lz$, the other two incidences $hz,wz$ are paired with some label $j\ne i$. If both representatives in $i$ at $h,w$ were movable nontriples, interchanging $i,j$ at both highs would create a triple at $z$ without losing one. Consequently if $lz$ has a successor, its remaining comparison is with a reserved or triple position, called its \textbf{external} position. In label 2 this is a triple position and in 3 it is a triple position or a reserved spoke.
+
+On a split-to-split arc the endpoint types differ. At the head high the other incidence of the tail row must be reserved, else an exchange with the head gains a group. Even that reservation can move if types agree, with the same gain. All-split cycles are therefore even. In 0 and 1 consecutive movable splits are impossible since both would have the type opposite to the label.
+
+\subsection{Exchange at a lonely predecessor}
+
+On an arc $lz\to hx$ in $D_i$ as above, interchange $hz,hx$ at $h$. Both slots are movable. If $hx$ was lonely, its pair label differs from $j$, else $x$ would become a triple. If it was split, it stays split by group maximality. Now the pair at $z$ is in $i$, and all three maxima persist. The digraph $D_i$ loses just the two vertices $lz,hx$, while $D_j$ gains just $wz,hx$ with $wz\to hx$. Arcs between unchanged vertices persist since their highs and rows are unchanged. There is no change in other digraphs. In particular adjacent lonely vertices along an arc have different pair labels.
+
+\subsection{Secondary choices}
+
+Among the primary maxima minimize in order the following four counts.
+
+\begin{enumerate}
+\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\item Odd directed cycles of $D_0$.
+\item Odd directed cycles of $D_1$.
+\item Vertices of $D_3$ outside directed two-cycles with both vertices lonely (called lonely digons).
+\item Odd directed cycles of $D_2$.
+\end{enumerate}
+
+Cycles are vertex-disjoint within each digraph by the outdegree bound. A cycle is called pure if all its vertices are lonely. The following consequences are needed \textbf{before} coordinating the pieces.
+
+\textbf{(i)} There are no odd cycles in 0 or 1. A pure odd cycle requires all three other labels as pair labels, since adjacent ones differ. Use \S~4.3 to move into 2 or 3. On a mixed odd cycle use a lonely-to-split arc. The type of the head is the other label among 0 and 1, reserved at its high, so the movable pair label must again be 2 or 3. Either exchange deletes the cycle without creating a new one in 0 or 1.
+
+\textbf{(ii)} On a pure odd cycle in 2 the consecutive external highs are distinct. If two agree, exchange at that arc. The new vertices $wz,hx$ in $D_j$ form a lonely digon since $x$ also touches the common external high $w$. This adds no odd cycle in $j$ and does not increase the third count even if $j=3$. The odd cycle in 2 was removed. This proves (ii), so at least three distinct external highs occur.
+
+\textbf{(iii)} On an odd cycle of 2 with just one lonely vertex its pair label is 3. Otherwise let that label be $j=0$ or $1$. There are at least two splits immediately following. Their types are $1-j,j$ since $j$ was movable at the first high. Exchange at the first. In $D_j$ the added split $hx$ has no successor because the other high of $x$ reserves $j$ by the second split there. The other added vertex points to $hx$, so no cycle is added. This contradicts the minimization.
+
+\textbf{(iv)} On \textbf{any} arc of $D_3$ with lonely tail and both vertices outside lonely digons, the tail cannot be paired in 2. The exchange would remove two counted vertices without destroying any lonely digon, changing only $D_2$ besides $D_3$. Also such a tail paired in 1 cannot start a sequence lonely, split, split. The preceding argument with $j=1$ gives no new cycle of 1 and decreases the third count.
+
+\sect{Coordinating the links}
+
+On A and B the common two-sets for reserved zeros will be $bc$ and $ad$ respectively. At a link end split into $0,i$ with $i>0$, call the high carrying $i$ the blocker high. Its zero is grouped or on a spoke by \S~4.2, and determines the split zero by complementation in the two-set. Every positive link incidence is movable. We will give positive incidences two-lists in their palettes, identical at a group. We need disjoint possible colors across each link. Section 8 proves the list rule in detail. Here are the situations to control.
+
+\begin{itemize}
+\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\item A variable split zero beside 3 must not face both 1 and 2 across the link.
+\item If both ends split with zero and have equal positive label 1, we must prevent the two split zeros $b,a$ occurring together. For equal label 2 the corresponding danger is $c,d$. At an ordinary zero spoke the blocker color is $c$ or $d$, so the split color is already safe for 2.
+\end{itemize}
+
+\subsection{Switch and repair}
+
+With $\{j,k\}=\{2,3\}$, at any chosen collection of highs with 1 and $j$ both on link ends split with zero, interchange these two labels. The primary maxima persist. For either switched incidence, in its new digraph a predecessor on a cycle must be lonely paired in $k$. Indeed at this high the zero is on a group or spoke and the other switched incidence faces 0 in its row, so neither provides a predecessor. A predecessor through slot $k$ must be lonely since a split would permit a group gain by interchanging movable positions at this high. A reserved $k$ could only be on a spoke. Thus in $D_j$ pure cycles are unchanged and a newly created cycle with one lonely vertex has that vertex paired in $k$.
+
+Starting without odd cycles in 1, every new odd cycle there contains a switched incidence $hx$. Repair it by \S~4.3 at its predecessor $lz$ (pair $hz,wz$ in $k$). In 1 this only deletes vertices. In $k$ we gain $wz\to hx$, with $z$ paired in 1. The only possible predecessor of $hx$ is $wz$, by the other slots at $h$. Also, at the other high of $x$ the old $hx$ had a successor in 1, so there was no reservation of 1 and there is no endpoint of type 1. Hence $hx$, of type 0, cannot have a split successor in $k$. A new cycle in $k$ must contain the new segment and at least two lonely vertices. Successive repairs are valid because remaining cycles in 1 are disjoint, unchanged arcs persist, and repair highs are distinct. Graph 0 is unchanged.
+
+\subsection{Two rounds}
+
+\textbf{First round.} Flag every late high with a 3 split with zero on a link facing an all-positive end 1,2 across that link. At flagged highs where 1 also splits with zero on a link perform \S~5.1 with $j=3$, including repairs. Each flagged high still has a 3 split with zero. Any remaining 1 split with zero there now faces the all-positive 1,2 end, since a repair changes a switched 1 into 2. All-positive ends do not change. Remove the flagged highs from the late set, set their zero to ordinary and plan the transfer of 3 described below.
+
+\textbf{Second round.} Make a multigraph of constraints on blocker highs. Add an edge for each link with both ends split with zero and equal positive label 1. Do this for equal positive label 2 only if both blocker zeros are grouped or still late, in any combination. Flagged highs are incident with none. Since each high has just one 1 and one 2, the maximum degree is two. At a maximal independent subset of the degree-two vertices perform \S~5.1 with $j=2$, including repairs. Each touched equality changes at exactly one end and disappears. Repairs change a switched 1 to 3. No new equality of 1 or 2 can arise as both changed slots at each selected high participated in the old constraints. Every unselected degree-two vertex had a selected neighbor. The remaining constraints therefore form a matching of highs, also for parallel edges. New split 3 ends with zero face split-zero ends across the link. No still-late flag pattern arises.
+
+\subsection{Final transfers}
+
+For each remaining constraint choose one blocker high, jointly with spoke decisions as in \S~7. For an original group, specify its order so the split zero opposite its representative \textbf{within that endpoint} is safe for the indicated label. For a zero on a spoke, transfer the indicated positive label $i$. At each flagged high transfer 3. At most one transfer per high is used.
+
+In a transfer exchange the split positive label with the zero on the spoke. The new zero is reserved on a group. It retains the high's zero color and its mate retains the complementary split color. These can still depend on a late zero. The group always uses the prescribed two-set, and every other split previously looking at this high sees the same zero as before. In label 0 the only new outgoing comparison is to the mate, so the reserved prescription remains valid. In label $i$ a movable split vertex disappears, replaced at its high by a spoke whose color we may specify. All incoming comparisons there were from lonely or movable split incidences by \S~4.2, and the spoke has no outgoing comparisons. Thus these changes only delete digraph vertices or leave the digraphs unchanged. Surviving cycles in 2 and 3 retain their external positions (triples or reserved spokes). All uses of the primary maxima below refer to states \textbf{before} transfers.
+
+\sect{Extending the prescribed colors in each piece}
+
+This section works with either piece. After the adjustments, suppose the reserved colors in a label already separate their mutual conflicts, the movable spoke colors have been prescribed, and movable endpoints have two-lists in the label's palette, identical at each group. All interior and dummy incidences have full palettes. We prove extension for that label. Distinct labels in a piece have disjoint palettes. This permits us to supply the data one label at a time.
+
+\subsection{What survives the adjustments}
+
+In 0 and 1 no odd cycle survives. In 2, (ii) and (iii) of \S~4.4 still hold. Indeed the first-round repairs introduce only cycles with at least two lonely vertices. The second-round switches leave pure cycles alone and force pair label 3 on any new one-lonely cycle. Second-round repairs add vertices only to 3.
+
+In 3 the initial lonely digons persist. Every first-round switched 3 is removed by a flagged transfer, and the first repairs involve only 1 and 2. Thus on a surviving odd cycle of 3 the vertices are old vertices outside lonely digons and possibly new segments $wz\to hx$ from second-round repairs, each followed by a lonely vertex. A pure odd cycle would be old and would require a pair in 2, excluded by (iv).
+
+\textbf{Claim.} Every surviving odd cycle of 3 has a lonely vertex paired in 0 or 1 whose external position in 3 is in a triple.
+
+For a new segment, the external high of $wz$ is $l$, where $lz$ used to be lonely in 1. Suppose the external 3 is a reserved spoke. Just before this repair both 0 and 3 at $l$ were on spokes. The predecessor of $lz$ on its cycle in 1 therefore came through slot 2 there. That slot was not in a triple. At $h$ slot 2 was the other switched link position. It follows that slot 2 at $w$ \textbf{was in a triple}. Otherwise, since 2 is never reserved, interchange at $l,h,w$ to put all three incidences of $z$ in 2 without losing a triple. This is impossible. That triple persists through the repairs and transfers. Thus a lonely predecessor of $wz$ in 3 cannot be paired in 2, as its pair would need slot 2 at $w$.
+
+Suppose the claim fails. Then every new $wz$, paired in 1, has a reserved external 3 as just considered. For an old lonely vertex with an old successor, pairing in 2 is ruled out by (iv). The arc is old, and a repair changes a pair label only on a row whose lonely label changes. For one with a new successor the preceding paragraph rules it out, since each new split has its own new predecessor. Pairing in 0 would force an external triple because a reserved 3 would require a 0 spoke at the external high, incompatible with the pair there. Hence all lonely vertices on this cycle pair in 1. No two can be consecutive. Nor can two splits follow a lonely vertex. After a new lonely vertex this follows from \S~5.1. After an old one both splits would be old, since a new split has a new lonely predecessor, so (iv) applies. The cycle must alternate and have even length, a contradiction.
+
+\subsection{Choosing external colors for cycles}
+
+An odd cycle in 2 or 3 consisting of lonely vertices calls for nonconstant external colors. On a mixed odd cycle whose split two-lists are all identical we require that the external colors are not all the missing palette color. These are the only requirements. In particular all-split cycles are even. Drop any requirement with two different external positions in one triple, as they will have distinct colors.
+
+For a fixed label \textbf{at most one position in each triple} can occur among all remaining requirements. Suppose different positions serve lonely vertices on different cycles. At each such lonely row interchange at the successor and external highs to turn the row into a triple of this label. These four highs are distinct. The two successor representatives are on disjoint cycles, the two external ones in the same triple. Neither operation displaces the other target's lonely incidence. The slots interchanged at each high are movable, since on the target rows they are in interior pairs and opposite them are split or lonely vertices or triple positions. Two triples are gained at a cost of one, contrary to primary maximality just before transfers.
+
+In 3 there are no pure odd cycles. Select one external triple position per remaining requirement by \S~6.1, and ask it to avoid the missing color. At any such position each request uses a different slot from 0 and 1 at its high for the corresponding pair. Thus at most two colors are forbidden, leaving a choice.
+
+In 2 all external positions are in triples. Treat the relevant positions as independent three-valued variables by the one-position property. A position accounts for at most three appearances counting multiplicity, since each uses another slot at its high. A pure odd cycle uses at least three distinct variables by (ii). A mixed-cycle requirement involving just one variable deletes one color. At most one such unary requirement at a given variable can use only one appearance, since by (iii) it needs the pair in slot 3 there. So two unary requirements consume at least three appearances, and three unary requirements are impossible. Any variable reduced to a singleton list is in no other requirement. For the remaining nonunary requirements every involved variable has at least two colors and at least as many as the number of these requirements involving it.
+
+Here is a direct choice argument for these bounds. Each nonunary requirement forbids either one specified tuple on two or more variables, or all monochromatic assignments on three or more. At its last variable it forbids at most one choice. Form a graph by making the variables of each requirement a clique. Work per connected component, ignoring isolated variables. If at some stage the unassigned graph is connected and one remaining variable has an already satisfied requirement, finish in decreasing distance to that variable. Each earlier variable saves one requirement through a later neighbor. Thus every variable has strictly fewer forbidden colors than list size when reached.
+
+To start, choose a connected induced subgraph $D$ of at least two vertices without cut vertices, meeting the rest only through a vertex $b$ of $D$. Take the whole component if it has no cut vertex. Otherwise minimize the size of a component after deletion of a cut vertex, over all cuts, and add that cut vertex back as $b$. A cut in $D$ other than $b$ would separate off a smaller component away from $b$, and $D-b$ is connected. Every requirement meeting $D-b$ stays in $D$. If one forbids a specified tuple, set one of its members other than $b$ differently from its specified color. This preserves connectivity and leaves a satisfied requirement touching an unassigned variable.
+
+Otherwise all requirements meeting $D-b$ have size at least three. Choose $u\in D-b$ and a neighbor $v\ne b$ leaving $D-\{u,v\}$ connected. If $D-u$ has no cut vertex, any such neighbor works. Else in $D-u$ minimize the size of a component avoiding $b$ after deleting a cut vertex, over all such deletions including deletion of $b$ if it is a cut. No vertex of this component cuts $D-u$, by minimality. Some member neighbors $u$, since otherwise the chosen cut disconnects $D$. Use such a member as $v$. Assign $u,v$ different colors. No requirement is completed, and a common one is satisfied with a variable left. Connectivity through $b$ gives the finish proved above. This concludes the choice argument.
+
+\subsection{Coloring order}
+
+Complete the triple permutations, arbitrarily in labels 0 and 1. Color reserved incidences, then triples. A triple has no earlier conflict outside itself. Color paired incidences, then dispersed and dummy incidences. By the incoming restrictions in \S~4.2 a paired incidence need avoid at most its mate and the representative at the third high. A dispersed one need avoid at most the representatives at the other two highs in its row. A dummy has no outgoing comparison. Movable spokes and movable groups have no earlier conflicts, so take their given colors or the two distinct colors of their list.
+
+Only the digraph vertices remain. Earlier restrictions on them are outgoing. On a cycle each split has its full two-list and a lonely vertex loses at most its external color. Color a digon directly. A full three-list can be left last. For unequal adjacent two-lists, start at one vertex with a color missing at the other and finish at that other vertex by going the long way round the cycle. Common two-lists suffice on even cycles. On odd cycles the external requirements above exclude just this common-two-list obstruction. Finally color sinks and then predecessors in reverse order, always taking a vertex whose successors are colored. No uncolored directed cycle remains. A lonely incidence avoids at most two colors, a split at most one. This proves the claimed extension.
+
+\sect{Assigning the actual spokes and selecting transfers}
+
+We now specify how to finish \S~5.3. For rule 2 the reserved 3 goes on a core, preferring a five-edge core. A label 2 on a spoke here needs four spokes, since with three the reservations use 0,1,3. Give 2 to a remaining five-edge core if possible. Elsewhere assign any 2 and 3 on spokes arbitrarily among the available positions before distributing 0 and 1, respecting \S~4.1. Indeed outside rule 2 a 2 or 3 on a spoke at this stage requires at least three spokes with both 0 and 1 on spokes. Keep all forced choices from the rules. Whenever 0 and 1 have two positions left and one or both are centers, put 1 at a center. All transfers are still pending.
+
+Two kinds of decisions remain. We choose them simultaneously by distinct representatives.
+
+\begin{itemize}
+\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\item For each remaining two-position choice for 1 choose either position, leaving 0 on the other.
+\item For each surviving link constraint choose either blocker high. A grouped blocker offers the order of its original zero group. A spoke blocker offers its zero spoke position, which will receive the transferred positive label.
+\end{itemize}
+
+Identify as one resource the two core positions of each five-edge path. A transfer of 2 to such a position thus counts just like placing 1. Each position occurs at most once before identification. Indeed the link constraints form a matching of highs. Transfer of 1 requires movable 1, hence no competing placement of 1 on a spoke (the high's 1 is at a link). Transfer of 2 in this selection requires a still-late high with its 0 position prescribed on the core. A group order occurs at most twice, once per high. Consequently every resource occurs at most twice counting multiplicity. Any $m$ decisions have $2m$ offers and hence at least $m$ resources. Hall's marriage theorem gives the selection. Equivalently one may take a maximum matching of decisions to resources, since from any uncovered decision an alternating search must find a free resource or reach more decisions than their total neighborhood.
+
+Set the selected orders, other original group orders arbitrarily, and perform just the selected transfers and all flagged transfers. Call the cores at rule 2 highs and flagged highs \textbf{protected}. They have ordinary 0 and 3 in their stars, including when zero moved to a link group. At still-late highs keep the zero entry, also on the spoke if it stayed there, variable within $bc$ or $ad$ until label 1 is complete. Use $q$ on any five-edge core with label 1. These two core spokes cannot both get $q$, and if both highs are still late at least one core retains label 0. Indeed a loss of 0 there can only be a selected transfer of 1 or 2, and each assignment of 1 to a five-edge core used its resource. Give the other core spokes ordinary colors subject to the late-zero rule.
+
+Use ordinary colors on all noncore spokes, with the choices of \S~3.2 in labels 2 and 3. These choices are now determined, and are on movable incidences since the only reserved 3 spokes are on cores. We verify \S~2, including the cases where a single high is visited several times.
+
+\begin{itemize}
+\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\item An ordinary position has ordinary entry 0. A nonzero spoke there entails a 1 on a spoke, including a transfer to such a position, which can only transfer 1. With just two spokes under rule 2, the 3 was assigned to a core and the ordinary position initially had 0.
+\item A five-edge $q$ cannot coexist at its high with a nonzero ordinary-position spoke. At a still-late high a transfer of 1 to the core requires that it be the only spoke. In rule 2 with two spokes, a transferred 1 on a five-edge core leaves only the other core with 3. With more spokes, whenever 1 goes to a five-edge core, 3 and any spoke carrying 2 already went to five-edge cores by preference. The only other position can be 0. Flagged highs put 3 on their only core. This gives ordinary entry 1 whenever an ordinary position carries a nonzero label.
+\item Every center has a 1 on a spoke at its high, since rule 2 in the presence of a center requires at least three spokes. If a center remained available for 1, it got priority. Otherwise the centers were assigned positive labels among 2 and 3, excluding a five-edge $q$ by the same preference argument. Thus the 1 entry is ordinary. A nonordinary 0 here requires rule 1 or 3, and the center itself then carries 1. This proves the assertions even with multiple centers.
+\item No core on a four-edge path can share its spoke color with an adjacent ordinary spoke. On A its possible colors are $b,c,e,q,s,v$ and on B they are $a,d,g,q,u,t$. On a five-edge path omit $e$ and $g$ respectively from these sets. The only possible common color of the two five-edge core spokes was $q$, already excluded. All other spoke inequalities follow from \S~3 or from disjoint ordinary spoke sets.
+\end{itemize}
+
+Only the label of a spoke and the stated entries 0 and 1 are needed at ordinary positions and centers. In particular, changing an allowed 2 or 3 at one visit as in \S~3 does not change any of the required entries at a different visit, or the protected 3 at a core high.
+
+\sect{Giving lists and making choices in the right order}
+
+\subsection{Links}
+
+The positive palette intersections between A rows and B columns are
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}\toprule
+ & 1 & 2 & 3 \\
+\midrule
+1 & $q$ & empty & $e$ \\
+2 & empty & $s$ & $t$ \\
+3 & $g$ & $u$ & $v$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A zero on a link end is in $bc$ or $ad$ as appropriate. For each end let $Z$ denote the union of its possible zero colors. It is empty for an all-positive end, a singleton for a fixed split zero, and the two-set for a grouped zero or a split with still-variable zero. At a positive label use a two-list omitting one palette member, the same for both incidences if grouped. The list must omit any member of the opposite $Z$. This forces at most one omission per palette, as $b,c$ belong to B palettes 1,2 respectively and $a,d$ belong to A palettes 1,2 respectively. Call a palette with such a forced omission occupied. Each displayed positive intersection between present labels must also be omitted at one end. These omissions differ from the forced ones.
+
+\begin{itemize}
+\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\item With two all-positive ends the intersection graph is a subgraph of $K_{2,2}$ on the distinct labels. Orient a containing four-cycle cyclically, restricting to this subgraph, and charge the omissions to the heads. Each palette pays for at most one. Opposite a grouped zero there are only the forced omissions.
+\item With one split zero against an all-positive end, the positive label beside zero can pay for one intersection with an occupied opposite palette. Each unoccupied opposite palette pays for its own intersection. Two occupied neighbors would require a variable zero beside 3 facing both 1 and 2. Flagging and the transfer of 3 removed that situation. A new split 3 beside zero in the second round faced another split zero, which can only remain split with zero or become grouped zero.
+\item With two split zeros there is at most one positive intersection. Both incident palettes could be occupied only among indices 1 and 2, and then an intersection needs equal indices. For 1 the bad possibility is $b\in Z_A,a\in Z_B$, for 2 it is $c\in Z_A,d\in Z_B$. Section 5 and the matching of \S~7 excluded both. Indeed a transfer removes a split, a selected group order excludes one of the two colors, and an ordinary spoke blocker already excludes the dangerous split color for 2. A high transferring on another link keeps the same blocking zero there.
+\end{itemize}
+
+This proves that the lists can be committed \textbf{uniformly} for all remaining late zeros. It also shows why $p$ itself works as the link color, since the endpoint zeros avoid it at all neighboring highs.
+
+\subsection{Other ends and order of coloring}
+
+Off links use these common default two-lists at endpoints, whenever that label occurs.
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}\toprule
+piece & 0 & 1 \\
+\midrule
+A & $bc$ & $qe$ \\
+B & $ad$ & $qg$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In labels 2 and 3 omit the nearest spoke from the palette containing it, with the other omission arbitrary except as follows. On paths of length four and five, on A omit $g$ from 3 if the nearest spoke is $d$, and on B omit $e$ from 3 if it is $c$. These extra omissions are in a different label from the nearest spoke. All nearest spokes are ordinary or the choices in \S~3.2 and lie in the opposite side's palettes 2 and 3 (the palettes of the endpoint in question).
+
+A reserved entry of label 1 is on a spoke colored from the displayed two-set or on a type 1 endpoint with the same two-set. Reserved groups and splits can use it by \S~4.2. Similarly label 0 uses its displayed two-set on all reservations, with the order and complement rules already given. Since a type $i$ endpoint forces a reservation of $i$ at \textbf{both} highs, its arm is absent from both stars.
+
+At a type 1 end on A or B we may change the zero list to $pc$ or $pd$ respectively to free $b$ or $a$ on the next edge. This affects only movable zeros. An incidence with label 0 here cannot be reserved, and its high cannot have a type 0 endpoint or a reserved zero spoke. Its only possible spoke is a sole center under rule 3 whose star zero is unrestricted. The change preserves every other arm guarantee and every spoke prescription. A group changes together, and a split requires only its own two-list.
+
+Use the extension of \S~6 as follows.
+
+\begin{enumerate}
+\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\item Commit the spoke choices depending on labels, the original group orders for 0 and the positive lists. Complete 1 on both sides.
+\item The tests in \S~9 for a missing $b$ in a B star or a missing $a$ in an A star concern only entry 1. Make the orientation, endpoint-list and late-zero decisions there. Each still-late high concerns a single core, with at most one further spoke, a center that tolerates either zero. Finish the reserved zeros by complementation.
+\item Complete 2 and 3, then the rest of 0 with the changed lists as specified. Now give colors to the low edges.
+\end{enumerate}
+
+Thus no early color decision requires a later one. Lists are common where needed, all incidence conflicts across a link are avoided, and at other low edges the only opposite-piece incidence comparisons are the endpoint omission or the spoke inequalities already proved.
+
+\sect{Finishing the construction}
+
+\subsection{Paths of lengths two to four}
+
+At length two the prescribed arms are different and both belong to the middle side's palette 0. Its ordinary entry 0 avoids them. Both endpoint incidence pairs avoid both arms by their lists. At length three use the two different type 1 arms with $p$ between. Ordinary zeros exclude $p$ and the nearest arm from the corresponding stars, both spokes avoid both arms, and actual endpoint colors avoid $p$.
+
+At lengths four and five the arms are legal by their endpoint stars, the adjacent ordinary zeros and the next core spokes. For four edges with A ends both arms are $a$. If an outer star at 1 or 3 misses $b$, orient from that end. Set the central zero to $c$ if late (it is already $c$ if protected), change the first endpoint zero list, and use $b,p$ on 2,3. In particular $t_3$ misses $b$ and the second end still omits $p$.
+
+Otherwise $S_1,S_3$ both contain $b$, forcing $t_1=t_3=d$ by the ordinary-position guarantee. Keep both endpoint defaults. Both inner edges allow $p$. On edge 2 the exclusions are at most the eight entries of $S_1,S_2$, the two first endpoint incidences and $a$, since $t_3=d$ repeats $t_1$. If the central high is still late set its zero to $b$, so these eleven entries repeat $b$. If protected, $g$ is free on 2 since $S_1[1]=b$, $S_2[3]=v$ and the first endpoint omits $g$. Either way take a non-$p$ color on 2 and $p$ on 3. For B ends exchange the roles, with $e$ as protected extra.
+
+\subsection{Five edges}
+
+Orient from A to B with arms $a,b$. Call the left blocked if $b\in S_1$, forcing $t_1=d$, and the right blocked if $a\in S_4$, forcing $t_4=c$. Set a late zero at 2 to $b$ for blocked left and $c$ otherwise. Set a late zero at 3 to $a$ for blocked right and $d$ otherwise. Protected zeros stay ordinary. Change endpoint zero lists precisely on the unblocked sides.
+
+Write $X,Y$ for the two actual pairs of endpoint colors. We need distinct colors on 2,3,4 outside the respective sets
+\[
+\begin{array}{ll}
+L&=S_1\cup S_2\cup X\cup\{a,t_3\},\\
+M&=S_2\cup S_3\cup\{a,b,t_1,t_4\},\\
+R&=S_3\cup S_4\cup Y\cup\{b,t_2\}.
+\end{array}
+\]
+On an unblocked side use $b$ on the left or $a$ on the right. The list changes and core rules allow these, and they are excluded at the other two edges. The middle and each blocked side permit $p$. If the left is blocked and its core protected, $g$ is free on 2 by $S_1[1]=b$, ordinary 3 in $S_2$, the extra omission at $X$ and $t_3\ne g$. Similarly $e$ is free on 4 with protected blocked right.
+
+With no blocks take $p$ in the middle. With just the left blocked and protected take $g,p$ on 2,3. If just the left is blocked and its core is still late, $M$ has at most ten colors as $S_2$ repeats $b$ and $S_3$ repeats $d=t_1$. Take $p$ on 2 and a different color on 3. Reverse this argument for just the right blocked.
+
+With both blocked, both central zeros repeat members of $\{a,b,c,d\}$ in $M$. At least two middle choices remain. At least one side has a non-$p$ choice, immediately if protected. If both are still late, at least one core retains label 0 by \S~7. When $t_3=a$, $L$ has at most ten colors by the shared $b$ of the stars and the repetition $t_3=a$. When $t_2=b$ use the reverse argument for $R$. With three or more middle choices use a non-$p$ option on one side and $p$ on the other, then finish the middle.
+
+With exactly two middle choices, the six positive entries at 2,3 are distinct outside $\{a,b,c,d\}$. Thus $S_3$ contains $g$ or $S_2$ contains $e$, since both cannot use $q$ in label 1. In the former case $S_2$ misses $g$ by distinctness, so $g$ is free on the left by the same exclusions as in the protected argument. Use $g$ there, $p$ on the right and the other middle choice since $g\in M$. In the latter case use $e$ on the right and reverse the argument.
+
+This exhausts the low components. Restrict the coloring after removing padding and apply \S~1. Conversely every two edges of $K_{3,4}$ conflict, and its edge degree sums are seven. Its twelve edges require twelve colors. This proves the theorem.
+
+\section*{Notes on the evidence}
+The manuscript presents the existence argument from the ProofGraph
+campaign of 21--22 December 2026. The companion material includes
+a six-edge obstruction to a more restrictive coloring rule, a repair,
+and finite diagnostics for two versions of the construction. In
+particular, testing one star at a time cannot settle the simultaneous
+choices in Sections 4--8. We make no algorithmic complexity claim.
+
+\begin{thebibliography}{9}
+\bibitem{AW}
+E.~Adnan and R.~Wang.
+\href{https://arxiv.org/abs/2612.15484}{Strong edge coloring of bipartite graphs
+with restricted Ore-degree}. arXiv:2612.15484 (2026), Conjecture~1.1.
+\bibitem{NN}
+K.~Nakprasit and K.~Nakprasit.
+\href{https://combinatorialpress.com/ars-articles/volume-118-ars-articles/the-strong-chromatic-index-of-graphs-with-restricted-ore-degrees/}{The strong chromatic index of graphs with restricted Ore-degrees}.
+\emph{Ars Combinatoria} \textbf{118} (2015), 373--380, Theorem~2.3.
+\bibitem{HYZ}
+M.~Huang, G.~Yu and X.~Zhou.
+\href{https://arxiv.org/abs/1806.07017}{The strong chromatic index of
+$(3,\Delta)$-bipartite graphs}. arXiv:1806.07017 (2018), Theorem~1.5.
+\end{thebibliography}
+\end{document}

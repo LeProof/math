@@ -1,0 +1,11 @@
+link patterns 256 obstructed 10
+side 0 triples per gap length 1185408 1185408 empty W pairs 9
+side 1 triples per gap length 1185408 1185408 empty W pairs 9
+path 65536 signature pairs 156769 collisions 452
+cycle 4096 signature pairs 9676 collisions 50
+five blocked 0 0 core and outer spoke records 69984 list triples 69984
+five blocked 0 1 core and outer spoke records 17496 list triples 331332
+five blocked 1 0 core and outer spoke records 17496 list triples 336936
+five blocked 1 1 core and outer spoke records 4374 list triples 1706423
+spoke patterns 114 additional transfers 16
+frozen b b, repaired apubpa
